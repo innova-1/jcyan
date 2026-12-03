@@ -1,7 +1,11 @@
 # 个人主页（本地站点）
 
 纯静态站点，无外部依赖（不加载任何 CDN），可直接推到 GitHub Pages。
-GitHub 用户名：**innova-1** → 站点地址将是 `https://innova-1.github.io/`
+
+- GitHub：`innova-1`
+- 仓库名：**`jcyan`**
+- 站点地址：**`https://innova-1.github.io/jcyan/`**
+- CV 直链：**`https://innova-1.github.io/jcyan/assets/Yan_Jichao_CV_1page_v1.2.pdf`**
 
 ## 目录结构
 
@@ -16,9 +20,28 @@ website/
 └── README.md
 ```
 
-## 本地预览
+## 一、把仓库改成 jcyan
 
-直接双击 `index.html`。或起本地服务：
+**如果沿用已推送的仓库**：GitHub → 进入 `innova-1.github.io` → Settings → Repository name → 改成 `jcyan` → Rename。
+（GitHub 会自动把旧地址跳转到新地址。）
+
+**如果新建仓库**：新建 `jcyan`（不要勾选 README），然后本地：
+
+```powershell
+cd "E:\学习文件\PhD申请\website"
+git remote set-url origin https://github.com/innova-1/jcyan.git
+git push -u origin main
+```
+
+本地 remote 已经指向 `https://github.com/innova-1/jcyan.git`，改完仓库名直接 push 即可。
+
+## 二、开启 Pages
+
+仓库 → Settings → Pages → Source 选 `Deploy from a branch` → 分支 **`main`**、目录 **`/ (root)`** → Save。
+
+一两分钟后访问：**https://innova-1.github.io/jcyan/**
+
+## 三、本地预览
 
 ```powershell
 cd "E:\学习文件\PhD申请\website"
@@ -26,49 +49,25 @@ python -m http.server 8000
 # 浏览器打开 http://localhost:8000
 ```
 
-## 发布到 GitHub Pages
+或直接双击 `index.html`。
 
-1. 在 GitHub 新建仓库，名字必须是 **`innova-1.github.io`**。
-2. 把本目录下**所有文件**（不是 `website` 文件夹本身，而是里面的内容）推上去：
+## 四、填申请表时用的链接
 
-```powershell
-cd "E:\学习文件\PhD申请\website"
-git init
-git add .
-git commit -m "personal site"
-git branch -M main
-git remote add origin https://github.com/innova-1/innova-1.github.io.git
-git push -u origin main
-```
+| 栏位 | 填 |
+|---|---|
+| Personal Website | `https://innova-1.github.io/jcyan/` |
+| CV Link | `https://innova-1.github.io/jcyan/assets/Yan_Jichao_CV_1page_v1.2.pdf` |
 
-3. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`，目录 `/ (root)`，保存。
-4. 一两分钟后访问 **https://innova-1.github.io/**
+**填之前自己点一次**，确认 CV 那个链接返回的是 PDF 而不是网页。
 
-> 若 `innova-1` 这个账号已经有一个 `innova-1.github.io` 仓库（用于个人主页），就直接把文件推进去覆盖；
-> 若想分开，用普通仓库（如 `homepage`），地址则是 `https://innova-1.github.io/homepage/`。
-
-## 主页上要改的地方
-
-| 位置 | 现状 | 说明 |
-|---|---|---|
-| 头部 GitHub 链接 | 已指向 `https://github.com/innova-1` | 无需再改 |
-| `assets/` 里的 CV | `Yan_Jichao_CV_1page_v1.2.pdf` | 换新 CV 时**保持同名**即可，HTML 不用动 |
-| footer "Last updated" | December 2026 | 每次更新顺手改 |
-
-## 填申请表时用的链接
-
-- 个人主页：`https://innova-1.github.io/`
-- CV 直链：`https://innova-1.github.io/assets/Yan_Jichao_CV_1page_v1.2.pdf`
-
-后者可直接粘进 "CV Link" 一栏（要求能直接下载）。
-
-## 更新 CV
+## 五、更新 CV
 
 1. 用新 PDF 覆盖 `assets/Yan_Jichao_CV_1page_v1.2.pdf`（保持同名，链接不失效）；
-2. 或改名为 `Yan_Jichao_CV.pdf`，同时替换 `index.html` 里 3 处文件名；
+2. 或改名后在 `index.html` 里替换 3 处文件名；
 3. `git add . && git commit -m "update CV" && git push`。
 
-## 注意
+## 六、注意
 
 - **不要把申请材料**（PS、推荐信草稿、套磁信）放进这个目录——推上去就是公开的。
 - 站点只放：简介、研究方向、论文、经历、CV、联系方式。
+- git 已配置本地代理 `http://127.0.0.1:7890`（若某天 push 失败，先确认代理是否在运行）。
