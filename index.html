@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jichao Yan · Tsinghua University</title>
+<meta name="description" content="Jichao Yan, undergraduate at Tsinghua University. AI infrastructure, efficient inference, runtime state management, agent systems.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Jichao Yan <span class="cn">闫吉超</span></h1>
+    <p class="sub">B.Eng. candidate in Electronic Information Science and Technology<br>
+    Department of Electronic Engineering, Tsinghua University</p>
+    <p class="links">
+      <a href="mailto:yan-jc23@mails.tsinghua.edu.cn">yan-jc23@mails.tsinghua.edu.cn</a> ·
+      <a href="assets/Yan_Jichao_CV_1page_v1.2.pdf">CV (PDF)</a> ·
+      <a href="https://github.com/innova-1">GitHub</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>
+      I work on the runtime side of large models: where the memory and latency budget actually goes,
+      and what that implies for how a system should manage its state. I began at the model layer,
+      on fusing representations across models, and later moved down to the systems layer, on agent
+      runtimes and their isolation. I care about measurement: most of my work has been about finding
+      where a method stops being true.
+    </p>
+  </section>
+
+  <section>
+    <h2>Research interests</h2>
+    <ul class="tight">
+      <li>Efficient inference and runtime state management (KV-cache reuse, cache-level control)</li>
+      <li>Agent operating systems, sandboxing and runtime state isolation</li>
+      <li>Evaluation of systems and agents: bounds, failure boundaries, honest confidence</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li>
+        <span class="tag">ICLR 2026</span>
+        Tianyu Fu, Zihan Min, Hanling Zhang, <b>Jichao Yan</b>, Guohao Dai, Wanli Ouyang, Yu Wang.
+        <i>Cache-to-Cache: Direct Semantic Communication Between Large Language Models.</i>
+        <span class="venue">International Conference on Learning Representations, 2026.</span>
+        <span class="abs">Fourth author, after three co-first authors. I designed and ran the oracle
+        experiments that bound any transfer policy, and the long-context scaling study.</span>
+        <a href="https://arxiv.org/abs/2510.03215">arXiv</a>
+      </li>
+      <li>
+        <span class="tag">ASE 2026</span>
+        Jiacheng Liu, Guocong Lin, <b>Jichao Yan</b>, Huiwen Zheng, Hongli Ma, Changhao Zhou,
+        Zhiyi Yu, Yuanchun Li, Yunxin Liu, Ding Li.
+        <i>Towards Reliable Alarm Flood Reduction in Data Center via Grammar-Guided Verifiable LLM Reasoning.</i>
+        <span class="venue">IEEE/ACM International Conference on Automated Software Engineering, 2026.</span>
+        <span class="abs">Third author. Experimental evaluation.</span>
+        <a href="https://doi.org/10.1145/3832783.3834481">DOI</a>
+      </li>
+      <li>
+        <span class="tag">arXiv 2026</span>
+        Shanhui Zhao, Jiacheng Liu, Guohong Liu, <b>Jichao Yan</b>, Jialei Ye, Yuhao Yang, Hao Wen,
+        Shizuo Tian, Yizhen Yuan, Yuxuan Chen, Yunxin Liu, Ju Ren, Ya-Qin Zhang, Chao Huang,
+        Yao Guo, Yuanchun Li.
+        <i>AOHP: An Open-Source OS-Level Agent Harness for Personalized, Efficient and Secure Interaction.</i>
+        <span class="venue">arXiv:2606.23449, 2026.</span>
+        <span class="abs">Fourth of sixteen authors, after three co-first authors. Security and privacy module.</span>
+        <a href="https://arxiv.org/abs/2606.23449">arXiv</a>
+      </li>
+      <li>
+        <span class="tag">中国激光 2025</span>
+        Minghao Li, Weinan Xu, <b>Jichao Yan</b>, et al., with Lai Wang and Yi Luo.
+        <i>Progresses on Semiconductor Optoelectronic Devices for LiDAR.</i>
+        <span class="venue">Chinese Journal of Lasers, 52(5), 0501001, 2025 (invited review, cover article).</span>
+        <span class="abs">Third author. Wrote the modulation-techniques section.</span>
+        <a href="https://doi.org/10.3788/CJL250506">DOI</a>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Research and industry experience</h2>
+
+    <div class="item">
+      <div class="head"><b>QiYan Project</b>, Beijing Natural Science Foundation <span class="date">2026.07 – 2027.06</span></div>
+      <div class="role">Principal applicant (funded)</div>
+      <p>Context-aware taint tracking along an agent's tool-call path drives KV-cache switching, so that
+      state carrying sensitive values is isolated rather than scrubbed afterwards. AOHP is the intended host.</p>
+    </div>
+
+    <div class="item">
+      <div class="head"><b>Institute for AI Industry Research (AIR)</b>, Tsinghua <span class="date">2026.03 – 2026.06</span></div>
+      <div class="role">Research intern, Prof. Yuanchun Li and Prof. Yunxin Liu's group</div>
+      <p>Worked on AOHP's security and privacy module: experiments and design discussions for its secure
+      information flow (typed placeholders, taint tracking, a trusted vault). Also ran part of the evaluation
+      for the group's ASE 2026 paper, across 30 real cross-app tasks.</p>
+    </div>
+
+    <div class="item">
+      <div class="head"><b>Ubiquant (九坤投资)</b> <span class="date">2026.07 – 2026.11</span></div>
+      <div class="role">Quantitative development intern</div>
+      <p>Independently built an order-book queue reconstruction pipeline over three live streams
+      (500M+ ticks per day) and its validation set, for a system whose ground truth is unobservable.
+      Kept it correct under a hard disk-throughput limit with deterministic restart recovery;
+      99%+ matching coverage and above 95% position confidence in stable periods.</p>
+    </div>
+
+    <div class="item">
+      <div class="head"><b>Prof. Yu Wang's Group</b>, Tsinghua EE <span class="date">2025.05 – 2025.10</span></div>
+      <div class="role">Undergraduate researcher</div>
+      <p>Project Cache-to-Cache: whether two models can exchange semantics through KV-cache transfer
+      instead of serialised text. Designed and ran the oracle experiments and the long-context scaling study.</p>
+    </div>
+
+    <div class="item">
+      <div class="head"><b>MSIIP Lab</b>, Tsinghua EE <span class="date">2026.11 – present</span></div>
+      <div class="role">Research assistant</div>
+      <p>Multimodal problems built on JEV, with an interest in how 2D and 3D information can be unified with text.</p>
+    </div>
+
+    <div class="item">
+      <div class="head"><b>Prof. Lai Wang's Group</b>, Tsinghua EE <span class="date">2024</span></div>
+      <div class="role">Undergraduate research</div>
+      <p>Semiconductor optoelectronics for LiDAR; contributed the modulation-techniques section of an
+      invited review published in Chinese Journal of Lasers (2025).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="head"><b>Tsinghua University</b> — B.Eng. in Electronic Information Science and Technology <span class="date">2023 – 2027</span></div>
+      <div class="role">GPA 3.70/4.00 · Comprehensive Excellence Scholarship (2024, ranked 24th of 270) ·
+      National Inspirational Scholarship (2023-24, 2024-25)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected awards</h2>
+    <ul class="tight">
+      <li>Provincial First Prize, Chinese High School Mathematics Olympiad (2021), 41st in the province</li>
+      <li>Provincial Second Prize, National Olympiad in Informatics (NOIP 2020), 143 points, 25th in the province</li>
+      <li>Reviewer, IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026–present</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Last updated: December 2026 · <a href="assets/Yan_Jichao_CV_1page_v1.2.pdf">Download CV</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
